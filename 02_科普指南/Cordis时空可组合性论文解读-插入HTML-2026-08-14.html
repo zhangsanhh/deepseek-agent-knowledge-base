@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《时空可组合性编程范式》通俗解读——HTML 增强片段备份</title>
+</head>
+<body>
+<h1>《时空可组合性编程范式》通俗解读——HTML 增强片段备份</h1>
+<p>共 7 段自包含 HTML 片段，无外部依赖，可直接复制进支持 HTML 的编辑器/博客。</p>
+<p>插入目标文件：<code>02_科普指南/Cordis时空可组合性论文通俗解读-2026-08.md</code>。每段开头注释标明插入位置（以长文章节标题与段首文字定位）。</p>
+<p>水印说明：每段自带右上角半透明水印「记录生活的张三」；同一页面插入多段时水印重叠无副作用，保留任一段即可。</p>
+<hr>
+
+<!-- ① 文首速览卡片｜插入位置：长文“## 一、这篇论文在回答一个你每天都在经历的问题”末尾“**速览**：……”段之后；建议替换该纯文本速览段 -->
+<style>
+.cspc-hero{max-width:760px;margin:28px auto;padding:20px 24px;border:1px solid #dbeafe;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f8fafc);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#0f172a;box-shadow:0 6px 20px rgba(37,99,235,.08)}
+.cspc-hero h3{margin:0 0 12px;font-size:18px;color:#1e3a8a}
+.cspc-hero ul{margin:0;padding-left:20px;line-height:2;font-size:15px}
+.cspc-hero b{color:#2563eb}
+.cspc-wm{position:fixed;top:10px;right:14px;z-index:9999;color:rgba(15,23,42,.26);font-size:13px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none}
+</style>
+<div class="cspc-hero">
+  <h3>⚡ 三句话速览</h3>
+  <ul>
+    <li><b>一个目标：</b>软件零件要像乐高一样，运行时随便插拔、互不干扰、拔掉不留痕迹。</li>
+    <li><b>两把钥匙：</b>时间可组合性＝每个动作自带“逆操作”；空间可组合性＝依赖变化自动响应。</li>
+    <li><b>一个事实：</b>Koishi 的 4000 多个插件与 DeepSeek Harness，底层都跑着这套理论。</li>
+  </ul>
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ② 双维度对照卡｜插入位置：长文“## 二、两个关键词”中“生活类比：时间可组合性，相当于合租室友……”段之后 -->
+<style>
+.cspc-dim{display:flex;flex-wrap:wrap;gap:14px;max-width:760px;margin:24px auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.cspc-dim .card{flex:1 1 280px;border-radius:14px;padding:18px 20px;border:1px solid #e2e8f0;line-height:1.8;font-size:14px;color:#0f172a}
+.cspc-dim .t{font-size:16px;font-weight:700;margin-bottom:8px}
+.cspc-dim .q{color:#64748b;margin-bottom:4px}
+.cspc-dim .a{margin-bottom:8px}
+.cspc-dim .m{font-size:13px;color:#475569;border-top:1px dashed #e2e8f0;padding-top:8px}
+</style>
+<div class="cspc-dim">
+  <div class="card" style="background:#f0fdf4;border-color:#bbf7d0">
+    <div class="t">⏱ 时间可组合性</div>
+    <div class="q">问：拆得干不干净？</div>
+    <div class="a">机制：可逆副作用——每个动作带逆操作，运行时按后进先出记账撤销。</div>
+    <div class="m">类比：合租室友搬走前把公共区域恢复原状。</div>
+  </div>
+  <div class="card" style="background:#eff6ff;border-color:#bfdbfe">
+    <div class="t">🗺 空间可组合性</div>
+    <div class="q">问：接得聪不聪明？</div>
+    <div class="a">机制：反应式依赖——声明“我需要什么/能提供什么”，总表一变自动通知。</div>
+    <div class="m">类比：设备声明“我需要 HDMI”，插上即用、拔掉休眠、换口即连。</div>
+  </div>
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ③ 旧方案 vs 论文方案对比表｜插入位置：长文“## 三、以前为什么做不到”末尾“论文的批评很直接：……”段之后、“## 四、核心解法”标题之前 -->
+<style>
+.cspc-tbl{max-width:760px;margin:24px auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;border-collapse:collapse;font-size:14px;width:100%;color:#0f172a}
+.cspc-tbl th,.cspc-tbl td{border:1px solid #e2e8f0;padding:10px 12px;text-align:left;line-height:1.7}
+.cspc-tbl th{background:#f1f5f9}
+.cspc-tbl td:first-child{font-weight:600;background:#f8fafc}
+</style>
+<table class="cspc-tbl">
+  <thead>
+    <tr><th>环节</th><th>过去的做法</th><th>论文的做法</th><th>生活对应</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>清理</td><td>靠作者写“卸载函数”，人总会漏</td><td>运行时记账，逆操作按后进先出自动兑现</td><td>每次改动留一张“反向凭证”</td></tr>
+    <tr><td>依赖</td><td>静态查表，变了没人通知</td><td>声明清单＋依赖总表，激活/停用/无关自动切换</td><td>物业停电逐户通知，冰箱自动保温</td></tr>
+    <tr><td>故障</td><td>重启整个进程，状态全丢</td><td>只拆坏掉的组件，环境原地复原</td><td>修一间房不用关整栋楼</td></tr>
+    <tr><td>升级</td><td>全量替换，新旧难兼容</td><td>事务式热更新：先备份、失败整体回滚</td><td>换灯泡先断电，换坏还能装回旧的</td></tr>
+  </tbody>
+</table>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ④ 撤销链流程条｜插入位置：长文“## 四、核心解法”中“举个具体的倒序例子：你装修刷墙……”段之后 -->
+<style>
+.cspc-flow{max-width:760px;margin:24px auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#0f172a}
+.cspc-flow .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.cspc-flow .step{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;font-size:14px}
+.cspc-flow .arrow{color:#94a3b8;font-weight:700}
+.cspc-flow .rev .step{background:#fef2f2;border-color:#fecaca}
+.cspc-flow .lab{font-size:13px;color:#64748b;margin-top:8px}
+</style>
+<div class="cspc-flow">
+  <div class="lab">正向（每步记录逆操作）：</div>
+  <div class="row">
+    <span class="step">补洞</span><span class="arrow">→</span>
+    <span class="step">刮腻子</span><span class="arrow">→</span>
+    <span class="step">刷底漆</span><span class="arrow">→</span>
+    <span class="step">刷面漆</span>
+  </div>
+  <div class="lab">反向（卸载时倒序兑现）：</div>
+  <div class="row rev">
+    <span class="step">铲面漆</span><span class="arrow">→</span>
+    <span class="step">磨底漆</span><span class="arrow">→</span>
+    <span class="step">铲腻子</span><span class="arrow">→</span>
+    <span class="step">回到补洞之前</span>
+  </div>
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ⑤ 依赖三态卡｜插入位置：长文“## 四、核心解法”中“生活里这就是‘声明需求，别偷偷伸手’……”段之后 -->
+<style>
+.cspc-state{display:flex;flex-wrap:wrap;gap:12px;max-width:760px;margin:24px auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#0f172a}
+.cspc-state .s{flex:1 1 200px;border-radius:12px;padding:14px 16px;border:1px solid #e2e8f0;line-height:1.7;font-size:14px}
+.cspc-state .s b{display:block;margin-bottom:6px;font-size:15px}
+.cspc-state .on{background:#f0fdf4;border-color:#bbf7d0}
+.cspc-state .off{background:#fffbeb;border-color:#fde68a}
+.cspc-state .idle{background:#f8fafc;border-color:#e2e8f0}
+</style>
+<div class="cspc-state">
+  <div class="s on"><b>🟢 激活</b>需要的依赖都齐了，自动启动运行。</div>
+  <div class="s off"><b>🟠 停用</b>缺了某个依赖，先优雅收尾、暂停，不报错不硬撑。</div>
+  <div class="s idle"><b>⚪ 无关</b>变化与我没有交集，继续原样运行。</div>
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ⑥ 十条原则卡片网格｜插入位置：长文“## 九、可以带回日常生活的十条原则”标题之后、第一条“一，凡事先想好……”之前 -->
+<style>
+.cspc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:860px;margin:24px auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.cspc-grid .p{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;color:#0f172a}
+.cspc-grid .p b{color:#1e3a8a}
+</style>
+<div class="cspc-grid">
+  <div class="p"><b>一 撤销键</b>：动手前先想好怎么退，可逆的选择值得大胆。</div>
+  <div class="p"><b>二 声明依赖</b>：需求摆上桌，别偷偷伸手。</div>
+  <div class="p"><b>三 先通知后拆卸</b>：先让房客搬走，再拆房子。</div>
+  <div class="p"><b>四 记账式管理</b>：改过什么记下来，出问题按倒序回放。</div>
+  <div class="p"><b>五 观察等价</b>：修复不是时光倒流，接口一致就能向前走。</div>
+  <div class="p"><b>六 可撤销与补偿</b>：发出去的消息无法撤回，只能善后。</div>
+  <div class="p"><b>七 隔离与最小权限</b>：门禁卡只开该开的门。</div>
+  <div class="p"><b>八 事务化</b>：大变更先备份，失败一键还原。</div>
+  <div class="p"><b>九 声明当接口</b>：谁提供什么、谁需要什么，写清楚。</div>
+  <div class="p"><b>十 惯性完成</b>：让动作完整收尾，再调整方向。</div>
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+<!-- ⑦ 结语引用块｜插入位置：长文“## 十一、结语”正文段之后、“附注：……”之前 -->
+<style>
+.cspc-quote{max-width:760px;margin:28px auto;padding:22px 26px;border-left:4px solid #2563eb;background:#f8fafc;border-radius:0 14px 14px 0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:2;color:#0f172a}
+.cspc-quote b{color:#1e40af}
+</style>
+<div class="cspc-quote">
+  <b>复杂系统想要自由组合，必须先学会干净地拆卸。</b><br>
+  下一次装上一个“新东西”时，先问一句：它有没有撤销键？谁依赖它？拆掉它的时候，世界能不能恢复原状？
+</div>
+<div class="cspc-wm">记录生活的张三</div>
+
+</body>
+</html>
